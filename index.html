@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>HADPONE ANDA TERKENA VIRUS — (Prank Aman)</title>
+<style>
+  :root{--bg:#0b0710;--red:#ff3b3b;--muted:#bfc3c8}
+  html,body{height:100%;margin:0;font-family:Inter,system-ui,Arial;background:linear-gradient(180deg,#07030a 0%, #0f0711 100%);color:white}
+  .overlay{
+    position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 10% 10%, rgba(255,0,0,0.06), transparent 10%),
+               linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.8));
+    padding:20px;box-sizing:border-box;
+  }
+  .box{max-width:720px;width:100%;background:rgba(0,0,0,0.55);border-radius:12px;padding:28px;border:1px solid rgba(255,255,255,0.04);box-shadow:0 10px 40px rgba(0,0,0,0.6)}
+  h1{color:var(--red);font-size:28px;margin:0 0 8px;text-transform:uppercase;letter-spacing:1px}
+  p.lead{color:var(--muted);margin:0 0 18px}
+  .virus-screen{background:linear-gradient(90deg, rgba(255,0,0,0.03), rgba(0,0,0,0.2));padding:18px;border-radius:8px;border:1px solid rgba(255,0,0,0.06)}
+  .big{font-weight:700;font-size:18px;color:#fff;margin-bottom:12px}
+  .count{font-family:monospace;color:var(--red);font-size:20px}
+  .input-row{display:flex;gap:10px;margin-top:12px}
+  input[type="password"]{flex:1;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.03);color:white;font-size:16px}
+  button{padding:10px 14px;border-radius:8px;border:none;background:var(--red);color:white;font-weight:600;cursor:pointer}
+  .note{margin-top:12px;color:var(--muted);font-size:13px}
+  .result{margin-top:14px;padding:12px;border-radius:8px;background:rgba(255,255,255,0.03);display:none}
+  .result.ok{border:1px solid rgba(0,255,0,0.12);color:#b6ffd4;background:rgba(0,255,0,0.03);display:block}
+  .result.fail{border:1px solid rgba(255,0,0,0.12);color:#ffd6d6;background:rgba(255,0,0,0.02);display:block}
+  .clear-btn{margin-top:12px;background:transparent;border:1px dashed rgba(255,255,255,0.06);color:var(--muted);padding:8px 10px;border-radius:8px;cursor:pointer}
+  .footer{margin-top:14px;color:var(--muted);font-size:13px;text-align:right}
+  /* small animation */
+  @keyframes blink { 0%{opacity:1}50%{opacity:0.25}100%{opacity:1} }
+  .blink{animation:blink 1.2s infinite}
+</style>
+</head>
+<body>
+  <div class="overlay" role="dialog" aria-labelledby="title">
+    <div class="box" id="box">
+      <h1 id="title" class="blink">HADPONE ANDA TERKENA VIRUS</h1>
+      <p class="lead">Semua fungsi sementara dibatasi. Masukkan PIN untuk menghapus virus.</p>
+
+      <div class="virus-screen" aria-live="polite">
+        <div class="big">STATUS: <span class="count">TERINFILTRASI</span></div>
+        <div>Masukkan PIN (4 digit) untuk menghapus — <strong>PRANK MODE</strong></div>
+
+        <div class="input-row">
+          <input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="Masukkan PIN (mis. 1234)" />
+          <button id="okBtn">KIRIM</button>
+        </div>
+
+        <div id="result" class="result" role="status"></div>
+        <div class="note">Catatan: Halaman ini <strong>tidak</strong> merusak file atau sistem — ini hanya prank visual. Gunakan hanya dengan persetujuan.</div>
+
+        <button id="reveal" class="clear-btn" style="display:none">Tunjukkan Pesan Prank</button>
+      </div>
+
+      <div class="footer">Jika ini membuat panik, tekan tombol <em>"Tunjukkan Pesan Prank"</em>.</div>
+    </div>
+  </div>
+
+<script>
+(function(){
+  const CORRECT_PIN = "1234"; // ganti sesuai keinginan
+  const pinInput = document.getElementById('pin');
+  const okBtn = document.getElementById('okBtn');
+  const result = document.getElementById('result');
+  const reveal = document.getElementById('reveal');
+
+  function showResult(ok, text){
+    result.className = ok ? 'result ok' : 'result fail';
+    result.textContent = text;
+  }
+
+  okBtn.addEventListener('click', function(){
+    const val = (pinInput.value || '').trim();
+    if(!val){
+      showResult(false, 'Masukkan PIN terlebih dahulu.');
+      return;
+    }
+    if(val === CORRECT_PIN){
+      showResult(true, 'PRANK! Tidak ada virus — ini cuma lelucon. Semua aman.');
+      reveal.style.display = 'inline-block';
+      document.getElementById('title').textContent = 'PRANK: TIDAK ADA VIRUS';
+      document.querySelector('.lead').textContent = 'Ini hanya halaman lelucon. Jangan khawatir.';
+    } else {
+      showResult(false, 'PIN salah. Coba lagi (ingat ini cuma prank).');
+    }
+  });
+
+  pinInput.addEventListener('keypress', function(e){
+    if(e.key === 'Enter') okBtn.click();
+  });
+
+  reveal.addEventListener('click', function(){
+    alert('PRANK TERUNGKAP — Tidak ada virus. Pastikan orang yang Anda prank setuju sebelumnya!');
+  });
+
+  // safety: buat tombol escape keyboard untuk segera berhenti
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      document.getElementById('box').style.display = 'none';
+      console.log('Prank dismissed with Escape');
+    }
+  });
+
+})();
+</script>
+</body>
+</html>
